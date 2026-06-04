@@ -1,0 +1,43 @@
+name: 💡 Lesson learned
+description: Capture a post-engagement learning so the next consultant doesn't hit the same wall
+title: "[lesson] <one-line summary>"
+labels: ["innersource", "lesson-learned"]
+body:
+  - type: input
+    id: engagement
+    attributes:
+      label: Engagement (anonymised)
+      placeholder: "Customer A — SQL MI migration, Q2 2026"
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Engagement phase where the learning happened
+      options:
+        - Qualification
+        - Discovery / Assessment
+        - Architecture / HLD
+        - Build / LLD
+        - Migration / Cutover
+        - KT / Hypercare
+        - Audit
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: what-we-learned
+    attributes:
+      label: What we learned — for the next engagement
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed repo change (page, template, workfile)
+      description: Link the page or workfile this learning should land in. A follow-up PR is expected.

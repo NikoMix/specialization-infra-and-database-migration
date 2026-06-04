@@ -1,0 +1,15 @@
+{
+  "name": "infra-and-database-migration-specialization",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Partner enablement content for the Infrastructure and Database Migration to Microsoft Azure Advanced Specialization audit and customer engagements",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.39.2",
+    "astro": "^6.3.5"
+  }
+}

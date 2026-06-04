@@ -1,0 +1,30 @@
+name: 📄 Template improvement
+description: Improve an engagement playbook template or downloadable workfile (Word / Excel / PPT)
+title: "[template] <page or filename> – <short summary>"
+labels: ["innersource", "template", "engagement-playbook"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target page or workfile
+      description: e.g. `engagement/qualification-questionnaire` or `public/templates/deliverables/runbook-template.docx`
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What's missing or wrong today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed change
+      description: New section, reworded question, additional sheet, etc.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Customer engagement / context
+      description: Anonymised reference is fine (e.g. "Customer A — financial services SQL MI migration")

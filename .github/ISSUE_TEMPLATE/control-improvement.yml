@@ -1,0 +1,38 @@
+name: 🛡️ Control improvement
+description: Improve the evidence guidance for a Module A or Module B audit control
+title: "[control] <A.x.y or B.x.y> – <short summary>"
+labels: ["innersource", "audit-evidence"]
+body:
+  - type: input
+    id: control
+    attributes:
+      label: Control reference
+      description: e.g. A.2.1 or B.3.1
+      placeholder: "B.3.1"
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What's missing or wrong today?
+      description: Be specific. Quote the current page if helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed improvement
+      description: What should the page say instead? What new evidence item, tip, or common-gap row?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source of insight
+      description: Audit finding, customer engagement, peer review, etc.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This also requires an update to `.github/scripts/create-issues.sh`
