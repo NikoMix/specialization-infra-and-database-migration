@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Infrastructure and database migration to Azure">
+  <!--
+    Neutral migration mark: a server stack on the left, an arrow moving right
+    into a cloud. Deliberately generic - the theme's README is explicit that the
+    bundled Microsoft-style mark is a placeholder and must not be shipped, and
+    no Microsoft trademark is used here.
+    Brand blue matches the Fluent --colorBrandBackground token (#0f6cbd).
+  -->
+  <rect width="32" height="32" rx="7" fill="#0f6cbd"/>
+  <g fill="#ffffff">
+    <!-- source: stacked server tiers -->
+    <rect x="5" y="8"  width="8" height="3.4" rx="1.1" opacity=".95"/>
+    <rect x="5" y="14.3" width="8" height="3.4" rx="1.1" opacity=".8"/>
+    <rect x="5" y="20.6" width="8" height="3.4" rx="1.1" opacity=".65"/>
+    <!-- target: cloud -->
+    <path d="M24.4 21.6h-5.1a3.2 3.2 0 0 1-.35-6.38 4.05 4.05 0 0 1 7.7 1.1 2.7 2.7 0 0 1-.35 5.28z" opacity=".95"/>
+    <!-- migration arrow -->
+    <path d="M14.2 16h4.1v-1.9l3.1 2.9-3.1 2.9V18h-4.1z" opacity=".95"/>
+  </g>
+</svg>

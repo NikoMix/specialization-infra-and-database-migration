@@ -9,8 +9,19 @@
 # no manual configuration. See .github/workflows/deploy.yml.
 # -----------------------------------------------------------------------------
 
-brand = "Azure"
-product = "Migration Specialization"
+# The theme ships a Microsoft four-square mark as a *placeholder*, and its own
+# README says to replace it, along with `brand` and `product`, before publishing
+# a public site: the Microsoft name and logo are trademarks of Microsoft
+# Corporation.
+#
+# We shadow the theme's own asset path with assets/svg/brand/mark.svg rather
+# than setting `brandLogo`. The theme inlines the former (so the mark inherits
+# `currentColor` and follows light/dark), but renders the latter as an <img>,
+# where currentColor cannot resolve and the mark would stay black on a dark
+# header. The lockup text is descriptive rather than presenting the site as a
+# Microsoft property.
+brand = "Infra & DB Migration"
+product = "Advanced Specialization"
 showBrandLogo = true
 description = "Partner enablement guide for the Infrastructure and Database Migration to Microsoft Azure Advanced Specialization audit and customer engagements."
 keywords = [
