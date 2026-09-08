@@ -1,0 +1,18 @@
+# Keep shell scripts LF regardless of the contributor's core.autocrlf setting.
+# A CRLF shebang line makes the script fail in CI with a bad-interpreter error.
+*.sh    text eol=lf
+*.py    text eol=lf
+
+# Hugo / config
+*.toml  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.md    text
+*.html  text eol=lf
+*.scss  text eol=lf
+
+# Office workfiles and other binaries must never be line-ending converted.
+*.docx  binary
+*.xlsx  binary
+*.pptx  binary
+*.pdf   binary
