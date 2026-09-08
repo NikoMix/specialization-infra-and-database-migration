@@ -70,7 +70,26 @@ jobs:
 
       - name: Configure Pages
         id: pages
+        # Fork pull requests get a read-only GITHUB_TOKEN, so the Pages API is
+        # not reachable from them. Skip it there and use a stand-in base URL
+        # below; the PR still gets a full build and both gates.
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
+
+      - name: Resolve base URL
+        id: baseurl
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          set -euo pipefail
+          if [ -n "${PAGES_BASE_URL}" ]; then
+            echo "url=${PAGES_BASE_URL}/" >> "$GITHUB_OUTPUT"
+          else
+            # Stand-in for pull requests. It deliberately keeps a project
+            # subpath so scripts/check-links.py still exercises subpath
+            # resolution, which is where internal links actually break.
+            echo "url=https://example.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build site
         env:
@@ -82,7 +101,7 @@ jobs:
             --environment production \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.baseurl.outputs.url }}"
 
       # Gates. Both have been verified to fail on the real defects they target;
       # see the docstrings in each script.
