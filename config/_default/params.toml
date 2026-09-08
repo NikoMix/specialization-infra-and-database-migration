@@ -1,0 +1,81 @@
+# -----------------------------------------------------------------------------
+# Site parameters.
+#
+# Every value here overrides a theme default. Anything omitted falls back to the
+# theme's own value, so this file only contains what we actually want to change.
+#
+# `page.editUrl` is overridden by the deploy workflow with the URL of whichever
+# repository is being built, so a fork gets working "Edit this page" links with
+# no manual configuration. See .github/workflows/deploy.yml.
+# -----------------------------------------------------------------------------
+
+brand = "Azure"
+product = "Migration Specialization"
+showBrandLogo = true
+description = "Partner enablement guide for the Infrastructure and Database Migration to Microsoft Azure Advanced Specialization audit and customer engagements."
+keywords = [
+  "Azure",
+  "migration",
+  "advanced specialization",
+  "Azure Migrate",
+  "Azure SQL Managed Instance",
+  "audit",
+  "partner",
+]
+tagline = "Pass the audit. Deliver the migrations."
+colorScheme = "auto"
+showThemeToggle = true
+dateFormat = ":date_long"
+
+[header]
+  sticky = true
+  showSearch = true
+  showLanguageSwitcher = false
+
+[breadcrumbs]
+  enable = true
+  showCurrent = true
+
+[page]
+  showDate = false
+  showLastmod = true
+  showReadingTime = true
+  showAuthor = false
+  showTaxonomies = true
+  showPrevNext = true
+  showToc = true
+  showShare = false
+  showFeedback = true
+  showEditLink = true
+  # Overridden at build time from ${{ github.repository }}.
+  editUrl = "https://github.com/NikoMix/specialization-infra-and-database-migration/edit/main/content"
+  relatedCount = 3
+
+[list]
+  showSummary = true
+  showThumbnail = false
+
+[search]
+  enable = true
+  maxResults = 12
+
+[footer]
+  showPoweredBy = true
+  showThemeToggle = true
+  copyright = "Community partner enablement content. Not affiliated with, endorsed by, or sponsored by Microsoft Corporation. Microsoft, Azure and the Microsoft logo are trademarks of the Microsoft group of companies."
+
+[seo]
+  openGraph = true
+  twitterCards = true
+  schema = true
+
+[build]
+  transpiler = "auto"
+  sourceMap = false
+
+[banner]
+  enable = true
+  text = "Threshold figures marked TODO are the partner team's working understanding and must be confirmed against the official audit guide."
+  icon = "warning"
+  dismissible = true
+  key = "audit-guide-todo-2026"

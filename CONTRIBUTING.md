@@ -35,11 +35,23 @@ This repository is **innersource**. Every consultant who runs an engagement is e
 
 ## Style
 
-- Follow `.github/memories/mdx-content.md` for all MDX content rules.
-- Tables: blank line before and after; consistent column count; escape `|` as `\|` inside cells; use `- [ ] Item` checklists.
-- Escape `<` followed by letter/digit/space in prose as `&lt;` (MDX 3 parses it as a JSX tag otherwise).
-- Filenames must not contain dots — Starlight strips them from URL slugs. Use `2-1-foo.mdx`.
-- Cross-link controls with **relative** paths (Astro doesn't auto-prefix `base` on absolute links).
+Follow [`.github/memories/hugo-content.md`](.github/memories/hugo-content.md) for
+all content rules. The essentials:
+
+- **Tables**: blank line before and after; consistent column count; escape `|` as
+  `\|` inside cells; use `- [ ] Item` for flat checklists.
+- **Never indent a table**, and never put one inside a numbered list item. Four
+  leading spaces turns it into a code block and the pipes render as literal text.
+  Promote the step to a `###` heading and put the table after it at column 0.
+- **No MDX escaping.** Write `RPO < 15 min` and `&` directly — Goldmark handles
+  them. Only `<Word>` needs care; put it in backticks.
+- **Internal links are root-relative** with a trailing slash:
+  `/docs/module-b/3-1-certifications/`. Downloadable workfiles are
+  `/templates/engagement/foo.xlsx`.
+- **Filenames must not contain dots** — they end up in the URL slug. Use
+  `2-1-foo.md`.
+- If you change an evidence checklist, make the matching edit to
+  `.github/scripts/create-issues.sh` so the generated issue stays in sync.
 
 ## Code of conduct
 
@@ -47,9 +59,21 @@ Be specific and prescriptive, not vague. Be kind. Assume your reviewer is a busy
 
 ## Local development
 
+Requires Hugo extended ≥ 0.146.0 and Go ≥ 1.23.
+
 ```bash
-npm install
-npm run dev
+hugo mod graph     # fetch the remote theme pinned in go.mod
+hugo server        # http://localhost:1313/
 ```
 
-Then run `npm run build` before opening your PR. The same build runs in CI; a green local build is the minimum bar.
+Before opening your PR:
+
+```bash
+hugo --environment production
+python3 scripts/check-tables.py
+```
+
+Both run in CI on every pull request, and the table check blocks the deploy. A
+green local build with a clean table check is the minimum bar. Read the build
+output: unresolvable internal links warn rather than fail, so they are easy to
+miss.

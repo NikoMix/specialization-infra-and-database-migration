@@ -1,0 +1,60 @@
+{{- /*
+  Link render hook — project override.
+
+  Extends the theme's hook with one extra rule that the theme cannot make on
+  our behalf: a root-relative destination that is not a page (a file under
+  `static/`, such as a downloadable .docx or .xlsx template) is passed through
+  `relURL`, so it keeps working when the site is served from a project subpath
+  like `https://<owner>.github.io/<repo>/`.
+
+  Without this, `/templates/deliverables/hld-template.docx` would be emitted
+  verbatim and 404 on GitHub Pages, because Hugo only rewrites links it can
+  resolve to a Page.
+
+  Everything else matches the theme's own hook:
+    - external links get rel="noopener noreferrer external" and target="_blank"
+    - internal links resolve through .Page.GetPage, so relative Markdown links
+      and ref-style paths both work
+    - unresolvable links warn during a production build instead of shipping a 404
+
+  See https://gohugo.io/render-hooks/links/
+*/ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- $external := or $u.IsAbs (hasPrefix .Destination "//") -}}
+
+{{- if not $external -}}
+  {{- if not (or (hasPrefix .Destination "#") (hasPrefix .Destination "mailto:") (hasPrefix .Destination "tel:")) -}}
+    {{- with .Page.GetPage $u.Path -}}
+      {{- $href = .RelPermalink -}}
+      {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+    {{- else -}}
+      {{- if hasPrefix $u.Path "/" -}}
+        {{- /* Static asset, or any other absolute in-site path.
+
+               `relURL` treats a LEADING SLASH as "already relative to the host
+               root" and returns the string unchanged, so `relURL "/templates/x"`
+               is a no-op and the link 404s under a project subpath. Only a
+               slash-less path gets the baseURL path prepended:
+
+                 relURL "/templates/x.docx"  ->  /templates/x.docx        (wrong)
+                 relURL  "templates/x.docx"  ->  /<repo>/templates/x.docx (right)
+
+               So trim the slash first. */ -}}
+        {{- $href = strings.TrimPrefix "/" $u.Path | relURL -}}
+        {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+      {{- else if not (resources.Get $u.Path) -}}
+        {{- if hugo.IsProduction -}}
+          {{- $where := .Page.Path -}}
+          {{- with .Page.File }}{{ $where = .Path }}{{ end -}}
+          {{- warnf "broken link %q in %s" $.Destination $where -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener noreferrer external" target="_blank"{{ end }}>
+  {{- .Text -}}
+  {{- if $external }}<span class="visually-hidden"> ({{ i18n "opensInNewTab" }})</span>{{ end -}}
+</a>

@@ -6,17 +6,35 @@ on:
 jobs:
   setup:
     runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: "0.165.0"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      # Hugo Modules are Go modules, so Go is required to resolve the remote
+      # theme (github.com/NikoMix/ms-hugo-theme) pinned in go.mod / go.sum.
+      - name: Set up Go
+        uses: actions/setup-go@v5
         with:
-          node-version: 24
+          go-version: "1.23"
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install Hugo (extended)
+        run: |
+          set -euo pipefail
+          curl -sSLo /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - name: Download theme module
+        run: hugo mod graph
 
       - name: Build site
-        run: npm run build
+        run: hugo --environment production --minify
+
+      - name: Verify tables rendered
+        run: python3 scripts/check-tables.py
+
+      - name: Verify internal links
+        run: python3 scripts/check-links.py

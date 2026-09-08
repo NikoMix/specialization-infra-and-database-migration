@@ -12,9 +12,9 @@ from pptx.util import Inches as PInches, Pt as PPt
 from pptx.dml.color import RGBColor as PRGB
 
 REPO = Path(__file__).resolve().parents[1]
-ENG = REPO / "public" / "templates" / "engagement"
-DEL = REPO / "public" / "templates" / "deliverables"
-AUD = REPO / "public" / "templates" / "audit"
+ENG = REPO / "static" / "templates" / "engagement"
+DEL = REPO / "static" / "templates" / "deliverables"
+AUD = REPO / "static" / "templates" / "audit"
 for p in (ENG, DEL, AUD):
     p.mkdir(parents=True, exist_ok=True)
 

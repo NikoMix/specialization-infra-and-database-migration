@@ -2,20 +2,24 @@
 *       @NikoMix
 
 # Audit content — owned by the audit/compliance practice lead
-/src/content/docs/module-a/    @NikoMix
-/src/content/docs/module-b/    @NikoMix
+/content/docs/module-a/    @NikoMix
+/content/docs/module-b/    @NikoMix
 /.github/scripts/create-issues.sh  @NikoMix
 
 # Engagement playbook — owned by the migration architect practice lead
-/src/content/docs/engagement/  @NikoMix
+/content/docs/engagement/  @NikoMix
 
 # Innersource governance — owned by the practice operations lead
-/src/content/docs/innersource/ @NikoMix
+/content/docs/innersource/ @NikoMix
 /CONTRIBUTING.md               @NikoMix
 /.github/ISSUE_TEMPLATE/       @NikoMix
 /.github/PULL_REQUEST_TEMPLATE.md @NikoMix
 
 # Build & deploy — owned by the platform/CI lead
 /.github/workflows/            @NikoMix
-/astro.config.mjs              @NikoMix
-/package.json                  @NikoMix
+/config/                       @NikoMix
+/layouts/                      @NikoMix
+/assets/                       @NikoMix
+/scripts/check-tables.py       @NikoMix
+/go.mod                        @NikoMix
+/go.sum                        @NikoMix

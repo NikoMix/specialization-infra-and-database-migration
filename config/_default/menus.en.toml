@@ -1,0 +1,145 @@
+# -----------------------------------------------------------------------------
+# Navigation menus.
+#
+# `main`   – header navigation
+# `footer` – footer link columns
+# `legal`  – the utility row at the very bottom
+# -----------------------------------------------------------------------------
+
+[[main]]
+  name = "Overview"
+  pageRef = "/docs/overview"
+  weight = 10
+
+[[main]]
+  name = "Audit"
+  weight = 20
+
+  [[main]]
+    parent = "Audit"
+    name = "Pre-qualification requirements"
+    pageRef = "/docs/requirements"
+    weight = 10
+
+  [[main]]
+    parent = "Audit"
+    name = "Audit process"
+    pageRef = "/docs/audit-process"
+    weight = 20
+
+  [[main]]
+    parent = "Audit"
+    name = "Module A – General"
+    pageRef = "/docs/module-a"
+    weight = 30
+
+  [[main]]
+    parent = "Audit"
+    name = "Module B – Migration"
+    pageRef = "/docs/module-b"
+    weight = 40
+
+  [[main]]
+    parent = "Audit"
+    name = "Evidence tracker"
+    pageRef = "/docs/evidence-tracker"
+    weight = 50
+
+[[main]]
+  name = "Engagement playbook"
+  pageRef = "/docs/engagement"
+  weight = 30
+
+[[main]]
+  name = "Reference architectures"
+  pageRef = "/docs/engagement/reference-architectures"
+  weight = 40
+
+[[main]]
+  name = "FAQ"
+  pageRef = "/docs/faq"
+  weight = 50
+
+# --- Footer link columns ------------------------------------------------------
+[[footer]]
+  name = "Audit"
+  weight = 10
+
+  [[footer]]
+    parent = "Audit"
+    name = "Pre-qualification requirements"
+    pageRef = "/docs/requirements"
+
+  [[footer]]
+    parent = "Audit"
+    name = "Audit process"
+    pageRef = "/docs/audit-process"
+
+  [[footer]]
+    parent = "Audit"
+    name = "Module A – General requirements"
+    pageRef = "/docs/module-a"
+
+  [[footer]]
+    parent = "Audit"
+    name = "Module B – Migration"
+    pageRef = "/docs/module-b"
+
+[[footer]]
+  name = "Deliver"
+  weight = 20
+
+  [[footer]]
+    parent = "Deliver"
+    name = "Engagement playbook"
+    pageRef = "/docs/engagement"
+
+  [[footer]]
+    parent = "Deliver"
+    name = "Reference architectures"
+    pageRef = "/docs/engagement/reference-architectures"
+
+  [[footer]]
+    parent = "Deliver"
+    name = "Deliverable templates"
+    pageRef = "/docs/engagement/deliverables"
+
+  [[footer]]
+    parent = "Deliver"
+    name = "Evidence tracker"
+    pageRef = "/docs/evidence-tracker"
+
+[[footer]]
+  name = "Contribute"
+  weight = 30
+
+  [[footer]]
+    parent = "Contribute"
+    name = "Contributing"
+    pageRef = "/docs/innersource/contributing"
+
+  [[footer]]
+    parent = "Contribute"
+    name = "Content governance"
+    pageRef = "/docs/innersource/content-governance"
+
+  [[footer]]
+    parent = "Contribute"
+    name = "Roadmap"
+    pageRef = "/docs/innersource/roadmap"
+
+  [[footer]]
+    parent = "Contribute"
+    name = "Source on GitHub"
+    url = "https://github.com/NikoMix/specialization-infra-and-database-migration"
+
+# --- Legal / utility row ------------------------------------------------------
+[[legal]]
+  name = "FAQ"
+  pageRef = "/docs/faq"
+  weight = 10
+
+[[legal]]
+  name = "Search"
+  pageRef = "/search"
+  weight = 20

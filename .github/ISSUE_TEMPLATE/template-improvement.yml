@@ -7,7 +7,7 @@ body:
     id: target
     attributes:
       label: Target page or workfile
-      description: e.g. `engagement/qualification-questionnaire` or `public/templates/deliverables/runbook-template.docx`
+      description: e.g. `engagement/qualification-questionnaire` or `static/templates/deliverables/runbook-template.docx`
     validations:
       required: true
   - type: textarea

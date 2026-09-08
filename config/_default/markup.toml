@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Markup.
+#
+# The settings in this file are what make Markdown tables render as real
+# `<table>` elements. Do not remove them:
+#
+#   * `extensions.table = true` enables the GFM table extension in Goldmark.
+#     Without it a pipe table is emitted as a paragraph of literal `|` text.
+#   * `noClasses = false` is required by the theme, which maps Chroma's token
+#     classes onto its own colour tokens so code follows light/dark mode.
+#
+# The theme wraps every table in a focusable, scrollable container via
+# `layouts/_markup/render-table.html`, so wide tables stay usable on a phone.
+# See https://gohugo.io/configuration/markup/
+# -----------------------------------------------------------------------------
+
+[goldmark]
+  [goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [goldmark.parser.attribute]
+      block = true
+      title = true
+
+  [goldmark.renderer]
+    # The theme escapes everything it renders itself; raw HTML is allowed so
+    # authors can drop in the occasional custom block.
+    unsafe = true
+    hardWraps = false
+
+  [goldmark.extensions]
+    strikethrough = true
+    linkify = true
+    # Required for Markdown pipe tables.
+    table = true
+    taskList = true
+    # `typographer` turns straight quotes into curly ones. It does not affect
+    # table parsing.
+    typographer = true
+    [goldmark.extensions.extras]
+      [goldmark.extensions.extras.subscript]
+        enable = true
+      [goldmark.extensions.extras.superscript]
+        enable = true
+
+[highlight]
+  noClasses = false
+  lineNumbersInTable = true
+  lineNos = false
+  tabWidth = 2
+  guessSyntax = true
+  codeFences = true
+
+[tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false

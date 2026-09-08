@@ -30,10 +30,12 @@ Controls touched:
 
 ## How was this validated?
 
-- [ ] `npm run build` succeeds locally
-- [ ] Reviewed all changed MDX pages in `npm run dev`
-- [ ] No new dotted filenames under `src/content/docs/`
-- [ ] All `<` in prose escaped as `&lt;`
+- [ ] `hugo --environment production` succeeds locally with no warnings
+- [ ] `python3 scripts/check-tables.py` passes (every table rendered as a real `<table>`)
+- [ ] Reviewed all changed pages in `hugo server`
+- [ ] No new dotted filenames under `content/docs/`
+- [ ] No table is indented, and no table sits inside a numbered list item
+- [ ] Internal links are root-relative (`/docs/...`) with a trailing slash
 - [ ] If evidence checklists changed: `.github/scripts/create-issues.sh` updated to match
 
 ## Reviewer hints

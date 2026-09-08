@@ -1,7 +1,18 @@
 name: Build and Deploy to GitHub Pages
 
+# Builds the Hugo site and publishes it to GitHub Pages.
+#
+# The theme is NOT vendored in this repository. It is pulled at build time as a
+# Hugo Module straight from https://github.com/NikoMix/ms-hugo-theme, pinned by
+# go.mod / go.sum. `hugo mod get -u` moves the pin forward.
+#
+# Pull requests build and are checked, but do not deploy — so a table that stops
+# rendering is caught in review rather than on the live site.
+
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -11,39 +22,89 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  # Must be >= 0.146.0, the minimum the theme supports.
+  HUGO_VERSION: "0.165.0"
+  HUGO_ENVIRONMENT: production
+  TZ: Europe/Berlin
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # Needed for .Lastmod / .GitInfo if enableGitInfo is ever turned on.
+          fetch-depth: 0
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      # Hugo Modules are Go modules, so the Go toolchain is required to resolve
+      # and verify the remote theme against go.sum.
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - name: Install Hugo (extended)
+        run: |
+          set -euo pipefail
+          curl -sSLo /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - name: Cache Hugo module downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hugo_mods
+            ~/go/pkg/mod
+          key: hugo-mods-${{ runner.os }}-${{ hashFiles('go.sum') }}
+          restore-keys: hugo-mods-${{ runner.os }}-
+
+      - name: Download theme module
+        run: hugo mod graph
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       - name: Build site
-        run: npm run build
+        env:
+          # Derived from the repository actually being built, so a fork gets
+          # working "Edit this page" links with no manual configuration.
+          HUGO_PARAMS_PAGE_EDITURL: ${{ github.server_url }}/${{ github.repository }}/edit/${{ github.ref_name }}/content
+        run: |
+          hugo \
+            --environment production \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      # Gates. Both have been verified to fail on the real defects they target;
+      # see the docstrings in each script.
+      #   check-tables: every Markdown table must become a real <table>.
+      #   check-links:  every internal link must carry the Pages base path and
+      #                 resolve to a file Hugo actually emitted.
+      - name: Verify tables rendered
+        run: python3 scripts/check-tables.py
+
+      - name: Verify internal links
+        run: python3 scripts/check-links.py
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: public
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
